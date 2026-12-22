@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>РУСт — Первый словянский язык написания ведических программ · Байкал</title>
+  <meta name="description" content="РУСт — Первый словянский язык написания ведических программ. Живая Печь в браузере: пиши код, куй твердь, считай от целкового до десятичка и смотри на глубину Байкала.">
+  <meta name="theme-color" content="#041016">
+  <link rel="canonical" href="https://kukhto.is-a.dev/baikal/">
+  <meta property="og:title" content="РУСт — Первый словянский язык написания ведических программ">
+  <meta property="og:description" content="Живая Печь, счёт от ноля до ста, род и дружина, вода Байкала. Один статический сайт, ноль внешних зависимостей.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kukhto.is-a.dev/baikal/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://kukhto.is-a.dev/baikal/assets/img/emblem.svg">
+  <link rel="icon" href="assets/img/emblem.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Forum-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Onest-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/RussoOne-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#pech">Сразу к Печи</a>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="РУСт — наверх">
+      <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+        <path d="M24 5v8M24 35v8M5 24h8M35 24h8" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+        <text x="24" y="32" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">Р</text>
+      </svg>
+      <span class="brand__txt"><b>РУСт</b><small>0.2 «Байкал»</small></span>
+    </a>
+
+    <nav class="nav" id="siteNav" aria-label="Разделы страницы">
+      <a href="#tverd">Твердь</a>
+      <a href="#pech">Печь</a>
+      <a href="#schet">Счёт</a>
+      <a href="#rod">Род</a>
+      <a href="#druzhina">Дружина</a>
+      <a href="#baikal">Байкал</a>
+      <a href="#letopis">Летопись</a>
+    </nav>
+
+    <div class="head-act">
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Звук сайта" title="Звук: вода и гонг">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-btn__label">Звук</span>
+      </button>
+      <a class="btn btn--sm btn--copper head-cta" href="#pech">Ковать</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main>
+  <!-- Живая вода · герой -->
+  <section class="hero" id="hero" aria-label="РУСт — живая вода Байкала">
+    <canvas class="hero__canvas" id="waterCanvas" aria-hidden="true"></canvas>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> РУСт 0.2 «Байкал» · живой язык</p>
+        <h1 class="hero__title">РУСт</h1>
+        <p class="hero__tagline">Первый словянский язык написания <em>ведических программ</em></p>
+        <p class="hero__lead">Здесь код помнит, чей он. Род, владелец и след — не украшение, а проверка до запуска. Один свиток, ноль зависимостей: пиши, куй и считай от целкового до десятичка.</p>
+        <div class="hero__act">
+          <a class="btn btn--copper" href="#pech">Ковать в Печи
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#letopis">Прочитать летопись</a>
+        </div>
+        <p class="hero__status" aria-live="polite">
+          <span id="heroKovano">Печь ещё холодна</span>
+          <span class="hero__sep" aria-hidden="true">·</span>
+          <span id="heroGoyda">Гойда сказано: 0</span>
+        </p>
+      </div>
+
+      <figure class="hero__emblem">
+        <svg class="emblem" viewBox="0 0 220 220" role="img" aria-label="Печать РУСт: круг, компасная звезда и буква Р">
+          <defs>
+            <radialGradient id="emGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#e7ad6a" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#e7ad6a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="110" cy="110" r="104" fill="url(#emGlow)"/>
+          <circle cx="110" cy="110" r="96" fill="none" stroke="#c98a4b" stroke-width="1.8"/>
+          <circle cx="110" cy="110" r="84" fill="none" stroke="#67c9bd" stroke-width="1" opacity=".55" stroke-dasharray="3 7"/>
+          <g stroke="#e7ad6a" stroke-width="1.2" fill="none" opacity=".8">
+            <path d="M110 6v204M6 110h208M36 36l148 148M184 36 36 184"/>
+            <path d="M110 22l9 79-9 9-9-9zM198 110l-79 9-9-9 9-9zM110 198l-9-79 9-9 9 9zM22 110l79-9 9 9-9 9z" fill="#c98a4b" stroke="none" opacity=".38"/>
+          </g>
+          <circle cx="110" cy="110" r="62" fill="#05161d" stroke="#c98a4b" stroke-width="1.4"/>
+          <text x="110" y="139" text-anchor="middle" font-family="Forum, Georgia, serif" font-size="88" font-weight="700" fill="#e7ad6a">Р</text>
+          <circle cx="110" cy="110" r="100" fill="none" stroke="#67c9bd" stroke-width="1" opacity=".35" stroke-dasharray="1 5"/>
+        </svg>
+        <figcaption>Печать РУСт · вода и медь</figcaption>
+      </figure>
+    </div>
+    <p class="hero__hint">листай — вода покажет</p>
+  </section>
+
+  <!-- 01 Твердь -->
+  <section class="section" id="tverd">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">01</span> Твердь</p>
+          <h2>Три опоры.<br><em>Без лишних слов.</em></h2>
+        </div>
+        <p class="sec-lead">Язык держится не на обещаниях, а на трёх вещах: неизменяемой привязке, роде с хозяином и Печи, которая проверяет всё до запуска. Остальное — дело наковальни.</p>
+      </header>
+
+      <div class="principles">
+        <article class="principle reveal">
+          <div class="principle__top">
+            <span class="principle__no">ОПОРА 01</span>
+            <svg class="principle__ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 3 34 9v12c0 8-6 13-14 16C12 34 6 29 6 21V9Z"/><path d="M20 11v18M12 19h16"/></svg>
+          </div>
+          <h3>Твердь</h3>
+          <p>Неизменяемая привязка. Выковал имя — держи. Попробуешь перековать, Печь ответит «не перековывай» и укажет строку.</p>
+          <pre class="snip"><code><span class="kw">твердь</span> закон := <span class="st">"Чужое не берём"</span>;</code></pre>
+          <p class="micro"><code>твердь</code> — сказано один раз.</p>
+        </article>
+
+        <article class="principle reveal" style="--d:.08s">
+          <div class="principle__top">
+            <span class="principle__no">ОПОРА 02</span>
+            <svg class="principle__ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="2"/><path d="M7 17h26M14 9v22M26 17v14"/></svg>
+          </div>
+          <h3>Род</h3>
+          <p>Структура с хозяином. «отдать» передаёт богатыря другому имени по чести: прежний владелец уходит в архив, читать его больше нельзя.</p>
+          <pre class="snip"><code><span class="kw">род</span> Богатырь { имя: <span class="ty">слово</span>, сила: <span class="ty">целина</span> }
+<span class="kw">отдать</span> Илья -&gt; витязь;</code></pre>
+          <p class="micro">Чужое не берём — даже по памяти.</p>
+        </article>
+
+        <article class="principle reveal" style="--d:.16s">
+          <div class="principle__top">
+            <span class="principle__no">ОПОРА 03</span>
+            <svg class="principle__ico" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 35h12M20 4v10M20 14c-5 0-8 4-8 8s4 8 9 8 9-4 9-9-4-7-10-7Z"/><path d="M20 22v6"/></svg>
+          </div>
+          <h3>Печь</h3>
+          <p>Проверяет род, совесть и словарь до исполнения. Ошибка — не сбой, а красная строка с номером и внятным ответом.</p>
+          <pre class="snip"><code><span class="kw">вече</span> {
+    <span class="kw">молвить</span>(<span class="st">"Горн разожжён."</span>);
+    <span class="kw">гойда</span>;
+}</code></pre>
+          <p class="micro"><code>гойда;</code> — печать готовой работы.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Печь -->
+  <section class="section section--pech" id="pech">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> Печь</p>
+          <h2>Пиши код.<br><em>Куй твердь.</em></h2>
+        </div>
+        <p class="sec-lead">Настоящий интерпретатор РУСт 0.2 работает прямо в браузере. Выбери пример или напиши своё, жми «Ковать» — Печь проверит род, совесть и словарь, а потом покажет вывод.</p>
+      </header>
+
+      <div class="forge reveal" id="forge">
+        <div class="forge__bar">
+          <div class="forge__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="forge__tabs" id="forgeTabs" role="tablist" aria-label="Примеры на РУСте"></div>
+          <button class="forge__run" id="runBtn" type="button">Ковать <kbd>Ctrl ↵</kbd></button>
+        </div>
+
+        <div class="forge__body">
+          <div class="editor">
+            <div class="editor__head">
+              <span class="editor__file" id="fileName">первая_твердь.руст</span>
+              <span class="editor__ver">РУСт 0.2 «Байкал» · Печь готова</span>
+            </div>
+            <div class="editor__body">
+              <div class="editor__gutter" id="gutter" aria-hidden="true"></div>
+              <div class="editor__code" id="editorCode">
+                <pre class="editor__hl" id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+                <div class="editor__errline" id="errLine" hidden aria-hidden="true"></div>
+                <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Код на языке РУСт" aria-describedby="exNote"></textarea>
+              </div>
+            </div>
+            <p class="editor__note" id="exNote">Твердь не гнётся: выковал — держи.</p>
+          </div>
+
+          <div class="terminal" id="terminal" aria-live="polite">
+            <div class="terminal__head">
+              <span>Печь · вывод</span>
+              <span class="terminal__state" id="termState">ждёт</span>
+            </div>
+            <div class="terminal__out" id="out" role="log" aria-label="Вывод Печи"><p class="terminal__hint">Печь ждёт первой тверди. Нажми «Ковать» или Ctrl+Enter.</p></div>
+            <div class="terminal__tools">
+              <button class="tool-btn" id="copyBtn" type="button">Скопировать</button>
+              <button class="tool-btn" id="resetBtn" type="button">Сбросить</button>
+              <button class="tool-btn" id="downloadBtn" type="button">Скачать .руст</button>
+            </div>
+            <div class="checks" id="checks" aria-label="Проверки Печи">
+              <span class="check" data-check="rod"><b>—</b> род</span>
+              <span class="check" data-check="sovest"><b>—</b> совесть</span>
+              <span class="check" data-check="slovar"><b>—</b> словарь</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Счёт -->
+  <section class="section" id="schet">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">03</span> Счёт</p>
+          <h2>Тринадцать монет.<br><em>От ноля до ста.</em></h2>
+        </div>
+        <p class="sec-lead">Числа живут в ядре языка, а не в таблице перевода. Ноль — такое же число, как целковый: с него начинают счёт, им же его и сбивают. Ткни в монету или собери своё число словами.</p>
+      </header>
+
+      <div class="schet-grid">
+        <div class="schet__coins reveal">
+          <div class="coins" id="coins" role="group" aria-label="Числа РУСт от ноля до ста"></div>
+          <p class="schet__note">Сорок и сто — как у людей, остальное ковалось по-своему. В выражении можно складывать: <code>сорок + десятичок + четвертушка</code> — это 53.</p>
+        </div>
+
+        <div class="schet__side reveal" style="--d:.08s">
+          <div class="count-readout" aria-live="polite">
+            <span class="count-readout__label">Монета</span>
+            <div class="count-readout__big">
+              <span class="count-readout__word" id="coinWord">десятичок</span>
+              <span class="count-readout__eq" aria-hidden="true">=</span>
+              <span class="count-readout__num" id="coinNum">10</span>
+            </div>
+            <p class="count-readout__joke" id="coinJoke">Десятичок — десять. Ровно столько пальцев нужно, чтобы показать счёт, и на один меньше, чем пальцев на руке у ящера.</p>
+          </div>
+
+          <div class="counter">
+            <label class="counter__label" for="countInput">Сколько?</label>
+            <div class="counter__row">
+              <input class="counter__input" id="countInput" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" autocomplete="off">
+              <button class="counter__btn" id="countPlus1" type="button" aria-label="Прибавить один">+1</button>
+              <button class="counter__btn" id="countPlus10" type="button" aria-label="Прибавить десять">+10</button>
+              <button class="counter__btn" id="countMinus1" type="button" aria-label="Убавить один">−1</button>
+              <button class="counter__btn counter__btn--ghost" id="countZero" type="button">Сбить счёт</button>
+            </div>
+            <p class="counter__out" aria-live="polite"><span class="counter__expr" id="countExpr">ноль</span><span class="counter__digits" id="countDigits">0</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Род и дружина -->
+  <section class="section section--rod" aria-label="Род и дружина">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">04</span> Род и дружина</p>
+          <h2>У всего есть хозяин.<br><em>И у списка тоже.</em></h2>
+        </div>
+        <p class="sec-lead">Две живые схемы, которые объясняют Печь лучше любого абзаца: как имя переходит в другой род и как дружина считает своих витязей с ноля.</p>
+      </header>
+
+      <div class="demos">
+        <article class="demo-card reveal" id="rod">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Род · владение</p>
+          <h3>Илья → витязь</h3>
+          <p class="demo-card__lead">Пока богатырь у Ильи, имя Илья — его. Передай через «отдать» — и старое имя уходит в архив. Попробуешь прочесть — получишь Кривду.</p>
+          <div class="rod-flow">
+            <div class="plaque is-owned" id="rodIlya">
+              <span class="plaque__name" id="rodIlyaName">Илья</span>
+              <span class="plaque__sub" id="rodIlyaSub">владелец · богатырь</span>
+            </div>
+            <span class="rod-arrow" aria-hidden="true">отдать →</span>
+            <div class="plaque" id="rodVityaz">
+              <span class="plaque__name" id="rodVityazName">витязь</span>
+              <span class="plaque__sub" id="rodVityazSub">пусто</span>
+            </div>
+          </div>
+          <div class="demo-actions">
+            <button class="btn btn--copper btn--sm" id="rodGive" type="button">Отдать Илью</button>
+            <button class="btn btn--ghost btn--sm" id="rodReset" type="button" hidden>Вернуть Илью</button>
+          </div>
+          <p class="demo-msg" id="rodMsg" role="status"></p>
+        </article>
+
+        <article class="demo-card reveal" id="druzhina" style="--d:.08s">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Дружина · список</p>
+          <h3>Кто в походе</h3>
+          <p class="demo-card__lead">Дружина — это список. Первый витязь идёт под номером ноль, длина считается сама, а новый боец встаёт в конец.</p>
+          <ol class="druzh" id="druzhList" aria-label="Дружина"></ol>
+          <div class="demo-actions">
+            <button class="btn btn--copper btn--sm" id="druzhToggle" type="button">Добавить Вольгу</button>
+          </div>
+          <p class="druzh__hint"><code>длина(рать)</code> = <b id="druzhLen">3</b> · <code>рать[ноль]</code> = <b id="druzhFirst">"Илья"</b> · <code>рать[<span id="druzhSelIdx">ноль</span>]</code> = <b id="druzhSelVal">"Илья"</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Байкал -->
+  <section class="section section--baikal" id="baikal">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">05</span> Байкал</p>
+          <h2>Почему Байкал.<br><em>Потому что помогает.</em></h2>
+        </div>
+        <p class="sec-lead">Поверхность показывает рябь, а суть лежит глубже. С языком так же: пока смотришь на ярлык, видишь название; начнёшь с глубины — увидишь род, счёт и след.</p>
+      </header>
+
+      <div class="baikal-grid">
+        <figure class="baikal__art reveal">
+          <svg class="bk-svg" id="bkSvg" viewBox="0 0 640 420" role="img" aria-label="Ночной Байкал: медная луна, горный хребет, медленные волны и нерпа на камне">
+            <defs>
+              <linearGradient id="bkSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#031018"/>
+                <stop offset=".55" stop-color="#082530"/>
+                <stop offset="1" stop-color="#0b3440"/>
+              </linearGradient>
+              <linearGradient id="bkWater" x1="0" y1="0" x2="0" y2="1">
+                <stop id="bkStopTop" offset="0" stop-color="#16525c"/>
+                <stop id="bkStopBot" offset="1" stop-color="#041318"/>
+              </linearGradient>
+              <radialGradient id="bkGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#e7ad6a" stop-opacity=".45"/>
+                <stop offset="1" stop-color="#e7ad6a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="bkRock" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#16363d"/>
+                <stop offset="1" stop-color="#071a1f"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="420" fill="url(#bkSky)"/>
+            <g class="bk-stars" fill="#e9e3d4">
+              <circle cx="58" cy="52" r="1.5" opacity=".7"/><circle cx="128" cy="96" r="1.1" opacity=".5"/>
+              <circle cx="214" cy="40" r="1.3" opacity=".65"/><circle cx="302" cy="78" r="1" opacity=".5"/>
+              <circle cx="372" cy="34" r="1.4" opacity=".6"/><circle cx="560" cy="64" r="1.2" opacity=".5"/>
+              <circle cx="606" cy="128" r="1.1" opacity=".45"/><circle cx="256" cy="118" r="1" opacity=".45"/>
+              <circle cx="86" cy="140" r="1" opacity=".4"/><circle cx="430" cy="92" r="1" opacity=".45"/>
+            </g>
+            <g class="bk-moon">
+              <circle cx="452" cy="112" r="128" fill="url(#bkGlow)"/>
+              <circle cx="452" cy="112" r="36" fill="#e7ad6a"/>
+              <circle cx="438" cy="101" r="30" fill="#08232c"/>
+            </g>
+            <path d="M0 268 L72 206 L124 234 L196 162 L252 204 L314 176 L384 238 L462 190 L540 228 L640 172 L640 310 L0 310 Z" fill="#0a2832"/>
+            <path d="M196 162 L232 194 L216 190 L204 202 L188 184 Z M462 190 L492 214 L478 210 L468 222 L446 204 Z M72 206 L96 226 L84 222 L76 232 L58 216 Z" fill="#e9e3d4" opacity=".16"/>
+            <path d="M0 292 L92 260 L160 276 L246 244 L322 270 L402 250 L486 280 L566 256 L640 274 L640 336 L0 336 Z" fill="#071f27"/>
+            <rect y="286" width="640" height="134" fill="url(#bkWater)"/>
+            <g class="bk-waves" fill="none" stroke-linecap="round">
+              <path class="bk-wave" style="--dur:9s" d="M-40 302 Q20 294 80 302 T200 302 T320 302 T440 302 T560 302 T680 302" stroke="#e7ad6a" stroke-width="1.6" opacity=".42"/>
+              <path class="bk-wave" style="--dur:10s" d="M-40 324 Q32 316 104 324 T248 324 T392 324 T536 324 T680 324" stroke="#67c9bd" stroke-width="1.1" opacity=".3"/>
+              <path class="bk-wave" style="--dur:11s" d="M-40 350 Q28 340 96 350 T232 350 T368 350 T504 350 T640 350 T760 350" stroke="#e7ad6a" stroke-width="1.2" opacity=".26"/>
+              <path class="bk-wave" style="--dur:12s" d="M-40 380 Q40 370 120 380 T280 380 T440 380 T600 380 T760 380" stroke="#67c9bd" stroke-width="1" opacity=".22"/>
+            </g>
+            <g fill="none" stroke-linecap="round" class="bk-reflection">
+              <path d="M436 296h32" stroke="#e7ad6a" stroke-width="3" opacity=".55"/>
+              <path d="M424 310h56" stroke="#e7ad6a" stroke-width="2.2" opacity=".4"/>
+              <path d="M438 326h44" stroke="#e7ad6a" stroke-width="1.8" opacity=".3"/>
+              <path d="M428 344h52" stroke="#e7ad6a" stroke-width="1.4" opacity=".2"/>
+            </g>
+            <path d="M-20 420 L34 382 L96 366 L164 378 L226 360 L286 380 L320 420 Z" fill="url(#bkRock)"/>
+            <path d="M34 382 L96 366 L164 378 L148 388 L92 378 L48 394 Z" fill="#e9e3d4" opacity=".07"/>
+            <g id="nerpa" class="nerpa">
+              <path d="M98 372 C108 348 154 342 182 354 C196 360 202 368 196 376 L112 378 C104 378 96 378 98 372 Z" fill="#1a3c44" stroke="#4a7d80" stroke-width="1.3"/>
+              <path d="M192 358 L214 346 L206 362 L218 372 L198 370 Z" fill="#1a3c44" stroke="#4a7d80" stroke-width="1.1"/>
+              <path d="M124 366 C138 358 158 358 172 366" fill="none" stroke="#67c9bd" stroke-width="1" opacity=".3"/>
+              <path d="M104 374 L92 380" stroke="#1a3c44" stroke-width="6" stroke-linecap="round"/>
+              <g id="nerpaHead" class="nerpa__head">
+                <circle cx="106" cy="364" r="16" fill="#224b53" stroke="#6fa3a2" stroke-width="1.2"/>
+                <circle cx="99" cy="360" r="2.2" class="nerpa__eye" fill="#041016"/>
+                <path d="M90 367 l-9 -2 M90 371 l-9 2 M92 375 l-7 5" fill="none" stroke="#bccbc5" stroke-width="1" opacity=".7"/>
+                <path d="M98 380 l-10 1" stroke="#e7ad6a" stroke-width="1.2" opacity=".5"/>
+              </g>
+            </g>
+            <g class="bk-ripples" id="bkRipples"></g>
+          </svg>
+          <figcaption>Озеро Байкал · гравюра в коде · клик по воде — круги</figcaption>
+        </figure>
+
+        <div class="baikal__lore reveal" style="--d:.08s">
+          <p>Байкал помогает не шумом, а глубиной. Сверху видно рябь и лунную дорожку, ниже — холод, течение и камень, на котором лежит нерпа. Она не обещает чудес: просто дышит, щурится и поворачивает голову, когда к воде подносят курсор.</p>
+          <p>Так и с языком. Пока смотришь на ярлык — видишь название. Начнёшь с глубины — увидишь род, владельца и след: то, что Печь проверяет до запуска, а счёт — от целкового до десятичка.</p>
+
+          <div class="depth">
+            <div class="depth__head">
+              <label for="depth">Глубина</label>
+              <output id="depthLabel" for="depth">светлая вода</output>
+            </div>
+            <input class="depth__range" id="depth" type="range" min="0" max="100" step="1" value="35" aria-describedby="depthLabel">
+            <div class="depth__scale" aria-hidden="true"><span>берег</span><span>глубина</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Летопись -->
+  <section class="section" id="letopis">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">06</span> Летопись</p>
+          <h2>Что выковано.<br><em>Кем и когда.</em></h2>
+        </div>
+        <p class="sec-lead">Каждый запуск в Печи оставляет запись: время, файл, первую строку итога и печать — «гойда» или «кривда». Последние восемь деяний хранятся в этом браузере.</p>
+      </header>
+
+      <div class="letopis-grid">
+        <div class="letopis-card reveal">
+          <div class="letopis-card__head">
+            <h3>Летопись деяний</h3>
+            <button class="tool-btn" id="letopisClear" type="button">Очистить летопись</button>
+          </div>
+          <div class="letopis-list" id="letopisList" aria-live="polite"></div>
+        </div>
+
+        <nav class="chapters reveal" id="chapters" aria-label="Свиток глав" style="--d:.08s">
+          <p class="chapters__title">Свиток глав</p>
+          <a class="chapter" href="#tverd" data-chapter="tverd"><span class="chapter__no">01</span><span class="chapter__txt"><b>Твердь</b><small>три опоры без лишних слов</small></span></a>
+          <a class="chapter" href="#schet" data-chapter="schet"><span class="chapter__no">02</span><span class="chapter__txt"><b>Счёт</b><small>от ноля до ста словами</small></span></a>
+          <a class="chapter" href="#rod" data-chapter="rod"><span class="chapter__no">03</span><span class="chapter__txt"><b>Род</b><small>хозяин имени и следа</small></span></a>
+          <a class="chapter" href="#druzhina" data-chapter="druzhina"><span class="chapter__no">04</span><span class="chapter__txt"><b>Дружина</b><small>список, длина и ноль</small></span></a>
+          <a class="chapter" href="#pech" data-chapter="pech"><span class="chapter__no">05</span><span class="chapter__txt"><b>Печь</b><small>интерпретатор в браузере</small></span></a>
+          <a class="chapter" href="#baikal" data-chapter="baikal"><span class="chapter__no">06</span><span class="chapter__txt"><b>Байкал</b><small>глубина, волны, нерпа</small></span></a>
+          <a class="chapter" href="#oboz" data-chapter="oboz"><span class="chapter__no">07</span><span class="chapter__txt"><b>Обоз</b><small>забрать свиток с собой</small></span></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Зарубки -->
+  <section class="section section--zarubki" id="zarubki">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">07</span> Зарубки</p>
+          <h2>Коротко.<br><em>Как удар молотка.</em></h2>
+        </div>
+        <p class="sec-lead">Десять фраз на память. Без пафоса и без чужих имён — только то, что остаётся на меди после работы.</p>
+      </header>
+      <div class="zarubka reveal">
+        <span class="zarubka__mark" aria-hidden="true">«</span>
+        <blockquote id="zarubkaText">Твердь не перековывают. Её либо держат, либо не куют вовсе.</blockquote>
+        <button class="btn btn--copper" id="zarubkaNext" type="button">Ещё зарубку</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Бестиарий -->
+  <section class="section" id="bestiariy">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">08</span> Бестиарий</p>
+          <h2>Шесть старых знакомых.<br><em>На правах фона.</em></h2>
+        </div>
+        <p class="sec-lead">Ящеры здесь для порядка: без них летопись выглядела бы слишком спокойной. Ткни в карточку — она перевернётся и скажет, что думает и чего боится.</p>
+      </header>
+      <div class="beasts" id="beasts"></div>
+    </div>
+  </section>
+
+  <!-- 09 Обоз -->
+  <section class="section section--oboz" id="oboz">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow"><span class="num">09</span> Обоз</p>
+          <h2>Забрать с собой.<br><em>Три шага.</em></h2>
+        </div>
+        <p class="sec-lead">Никаких сборщиков и подписок. Всё, что нужно, уже лежит в одном статическом сайте и одном файле языка.</p>
+      </header>
+      <ol class="oboz-steps">
+        <li class="oboz-step reveal">
+          <span class="oboz-step__no">1</span>
+          <h3>Скачай свиток</h3>
+          <p>В Печи нажми «Скачать .руст» — получишь <code>летопись.руст</code> или имя выбранного примера. Это обычный текст, его можно открыть в любом редакторе.</p>
+          <a class="linkbtn" href="#pech">К Печи →</a>
+        </li>
+        <li class="oboz-step reveal" style="--d:.08s">
+          <span class="oboz-step__no">2</span>
+          <h3>Открой летопись</h3>
+          <p>Сайт живёт по адресу <a href="https://kukhto.is-a.dev/baikal/" target="_blank" rel="noopener">kukhto.is-a.dev/baikal</a>. Исходники — на <a href="https://github.com/kukhtik/baikal" target="_blank" rel="noopener">github.com/kukhtik/baikal</a>.</p>
+          <a class="linkbtn" href="https://kukhto.is-a.dev/baikal/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        </li>
+        <li class="oboz-step reveal" style="--d:.16s">
+          <span class="oboz-step__no">3</span>
+          <h3>Скажи «Гойда!»</h3>
+          <p>Внизу страницы — большая печать. Один удар, медные искры и запись в счётчике. Если звук включён, услышишь молот.</p>
+          <a class="linkbtn" href="#goydaBtn">К печати ↓</a>
+        </li>
+      </ol>
+      <div class="oboz__act reveal">
+        <a class="btn btn--copper" href="#pech">Сковать ещё</a>
+        <a class="btn btn--ghost" href="https://github.com/kukhtik/baikal" target="_blank" rel="noopener">Исходники на GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <canvas class="foot__sparks" id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <svg class="foot__mark" viewBox="0 0 220 220" aria-hidden="true">
+        <circle cx="110" cy="110" r="96" fill="none" stroke="#c98a4b" stroke-width="3"/>
+        <circle cx="110" cy="110" r="62" fill="#05161d" stroke="#c98a4b" stroke-width="2"/>
+        <text x="110" y="139" text-anchor="middle" font-family="Forum, Georgia, serif" font-size="88" font-weight="700" fill="#e7ad6a">Р</text>
+      </svg>
+      <p>РУСт — Первый словянский язык написания ведических программ · 0.2 «Байкал» · 2026</p>
+    </div>
+    <div class="foot__links">
+      <a href="https://github.com/kukhtik/baikal" target="_blank" rel="noopener">github.com/kukhtik/baikal</a>
+      <a href="https://github.com/kukhtik" target="_blank" rel="noopener">github.com/kukhtik</a>
+      <a href="mailto:maxkukhto@gmail.com">maxkukhto@gmail.com</a>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </div>
+  <div class="foot__goyda-wrap">
+    <span class="foot__goyda-count" id="goydaCount" aria-live="polite">Гойда сказано: 0</span>
+    <button class="foot__goyda" id="goydaBtn" type="button" aria-label="Сказать Гойда">Гойда!</button>
+  </div>
+</footer>
+
+<script src="assets/js/rust.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

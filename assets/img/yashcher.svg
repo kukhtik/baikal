@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-labelledby="lizTitle lizDesc">
+  <title id="lizTitle">Ящер</title>
+  <desc id="lizDesc">Зелёный трёхглазый ящер в чешуе, свернувшийся кольцом на фоне медного круга; из пасти — раздвоенный язык.</desc>
+  <defs>
+    <linearGradient id="lizBody" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#5BAA6C"/>
+      <stop offset="0.45" stop-color="#358255"/>
+      <stop offset="1" stop-color="#174A33"/>
+    </linearGradient>
+    <linearGradient id="lizBelly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DCB8B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#174A33" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="scales" width="16" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 10 Q8 0 16 10" fill="none" stroke="#0E3524" stroke-width="1.5" opacity="0.5"/>
+      <path d="M8 22 Q16 12 24 22" fill="none" stroke="#8FD49A" stroke-width="1" opacity="0.22"/>
+    </pattern>
+    <filter id="lizRough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="lizGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- badge backdrop -->
+  <circle cx="210" cy="130" r="118" fill="#071F24" stroke="#D6A14A" stroke-width="1.6" opacity="0.55"/>
+  <circle cx="210" cy="130" r="105" fill="none" stroke="#F0C273" stroke-width="1" opacity="0.3" stroke-dasharray="3 7"/>
+  <g opacity="0.5">
+    <ellipse cx="210" cy="222" rx="94" ry="14" fill="none" stroke="#6FE0D0" stroke-width="1.1" opacity="0.35"/>
+    <ellipse cx="210" cy="222" rx="66" ry="9" fill="none" stroke="#6FE0D0" stroke-width="1.1" opacity="0.28"/>
+  </g>
+  <g filter="url(#lizRough)">
+    <!-- tail -->
+    <path d="M296 222 C330 230 362 220 380 198" fill="none" stroke="#143F2C" stroke-width="28" stroke-linecap="round"/>
+    <path d="M296 222 C330 230 362 220 380 198" fill="none" stroke="url(#lizBody)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M338 224 C354 222 370 214 380 198" fill="none" stroke="#5BAA6C" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="383" cy="194" r="5" fill="#143F2C"/>
+    <!-- lower coil -->
+    <path d="M332 160 C344 204 300 228 250 224 C196 220 148 212 116 190 C86 168 100 140 130 142"
+          fill="none" stroke="#143F2C" stroke-width="48" stroke-linecap="round"/>
+    <path d="M332 160 C344 204 300 228 250 224 C196 220 148 212 116 190 C86 168 100 140 130 142"
+          fill="none" stroke="url(#lizBody)" stroke-width="36" stroke-linecap="round"/>
+    <path d="M332 160 C344 204 300 228 250 224 C196 220 148 212 116 190 C86 168 100 140 130 142"
+          fill="none" stroke="url(#scales)" stroke-width="36" stroke-linecap="round" opacity="0.9"/>
+    <path d="M334 166 C342 204 300 226 250 222 C204 218 164 212 136 198" fill="none" stroke="url(#lizBelly)" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+    <!-- back arch -->
+    <path d="M120 154 C128 92 180 62 236 68 C294 74 330 112 334 164"
+          fill="none" stroke="#143F2C" stroke-width="52" stroke-linecap="round"/>
+    <path d="M120 154 C128 92 180 62 236 68 C294 74 330 112 334 164"
+          fill="none" stroke="url(#lizBody)" stroke-width="40" stroke-linecap="round"/>
+    <path d="M120 154 C128 92 180 62 236 68 C294 74 330 112 334 164"
+          fill="none" stroke="url(#scales)" stroke-width="40" stroke-linecap="round" opacity="0.95"/>
+    <g><path d="M160 100 q13 -12 26 -2" fill="none" stroke="#8FD49A" stroke-width="3" stroke-linecap="round" opacity="0.5"/><path d="M196 82 q15 -12 30 -2" fill="none" stroke="#8FD49A" stroke-width="3" stroke-linecap="round" opacity="0.5"/><path d="M234 76 q16 -12 32 -2" fill="none" stroke="#8FD49A" stroke-width="3" stroke-linecap="round" opacity="0.5"/><path d="M272 82 q14 -12 28 -2" fill="none" stroke="#8FD49A" stroke-width="3" stroke-linecap="round" opacity="0.5"/></g>
+    <g opacity="0.95"><path d="M145.9 97.9 L170.2 98.1 L162.1 86.1 Z" fill="#D6A14A" opacity="0.92"/><path d="M176.7 76.7 L204.5 74.0 L195.3 69.3 Z" fill="#D6A14A" opacity="0.92"/><path d="M210.1 67.4 L239.8 61.3 L229.9 64.6 Z" fill="#D6A14A" opacity="0.92"/><path d="M244.0 67.3 L274.0 58.3 L264.0 68.7 Z" fill="#D6A14A" opacity="0.92"/><path d="M276.5 76.9 L305.0 64.6 L295.5 83.1 Z" fill="#D6A14A" opacity="0.92"/><path d="M303.5 96.7 L329.0 81.3 L320.5 107.3 Z" fill="#D6A14A" opacity="0.92"/></g>
+    <g><path d="M142 151.3 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/><path d="M174 183.1 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/><path d="M208 198.8 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/><path d="M242 196.1 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/><path d="M276 174.9 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/><path d="M308 138.0 q13 11 26 0" fill="none" stroke="#EFE6D2" stroke-width="2.4" opacity="0.6"/></g>
+    <!-- legs with claws -->
+    <path d="M160 164 C154 184 150 202 140 214 M140 214 L122 226 M140 214 L142 232 M140 214 L158 228"
+          fill="none" stroke="#143F2C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M160 164 C154 184 150 202 140 214" fill="none" stroke="#3E8E57" stroke-width="13" stroke-linecap="round"/>
+    <path d="M140 214 L124 224 M140 214 L142 230 M140 214 L156 226" fill="none" stroke="#6FB67D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M292 168 C300 184 306 202 316 214 M316 214 L334 226 M316 214 L314 232 M316 214 L298 228"
+          fill="none" stroke="#143F2C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M292 168 C300 184 306 202 316 214" fill="none" stroke="#3E8E57" stroke-width="13" stroke-linecap="round"/>
+    <path d="M316 214 L332 224 M316 214 L314 230 M316 214 L300 226" fill="none" stroke="#6FB67D" stroke-width="4" stroke-linecap="round"/>
+    <!-- head -->
+    <path d="M86 112 C78 84 98 62 130 60 C160 58 182 80 180 108 C178 134 154 148 124 146 C104 145 91 132 86 112 Z"
+          fill="#3E8E57" stroke="#143F2C" stroke-width="5"/>
+    <path d="M94 100 C72 102 52 114 38 132 L64 138 L60 154 L102 142 C92 130 91 114 94 100 Z"
+          fill="#2F7A4C" stroke="#143F2C" stroke-width="4"/>
+    <!-- head scale highlights -->
+    <path d="M104 70 Q128 62 152 72" fill="none" stroke="#8FD49A" stroke-width="3" opacity="0.55" stroke-linecap="round"/>
+    <path d="M112 122 Q134 132 158 122" fill="none" stroke="#174A33" stroke-width="3" opacity="0.5" stroke-linecap="round"/>
+    <!-- three eyes -->
+    <g filter="url(#lizGlow)">
+      <circle cx="110" cy="88" r="11" fill="#F0C273"/><circle cx="110" cy="88" r="4.8" fill="#04171C"/>
+      <circle cx="144" cy="82" r="10" fill="#F0C273"/><circle cx="144" cy="82" r="4.4" fill="#04171C"/>
+      <circle cx="128" cy="112" r="8" fill="#F0C273"/><circle cx="128" cy="112" r="3.4" fill="#04171C"/>
+      <circle cx="147" cy="108" r="2.2" fill="#FFF4D6" opacity="0.9"/>
+    </g>
+    <!-- brow ridges -->
+    <path d="M96 74 L120 70 M134 68 L156 74" stroke="#143F2C" stroke-width="4" stroke-linecap="round"/>
+    <!-- teeth -->
+    <path d="M74 136 L82 146 L88 136 L96 146 L104 136 L112 146" fill="none" stroke="#EFE6D2" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- tongue -->
+    <path d="M46 138 C30 146 16 148 4 142 M20 147 L8 162 M24 146 L20 168" fill="none" stroke="#D7492F" stroke-width="4.6" stroke-linecap="round"/>
+    <!-- nostril -->
+    <circle cx="58" cy="122" r="2.6" fill="#143F2C"/>
+  </g>
+</svg>
