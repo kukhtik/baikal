@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru" data-theme="beresta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гонять ящеров · Полевая забава свода «Байкал» · РУСт 0.2</title>
+  <meta name="description" content="Гонять ящеров — полевая забава свода «Байкал»: богатырь ловит ящеров на берегу Байкала. 45 секунд, золотой ящер, рекорд в браузере.">
+  <meta name="theme-color" content="#F4E9D2">
+  <link rel="icon" href="assets/img/emblem-r.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/vyaz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Onest-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip" href="#game">Сразу к игре</a>
+<div class="page-shell">
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="РУСт 0.2 «Байкал» — на главный свод">
+        <img src="assets/img/emblem-r.svg" alt="Герб РУСт" width="32" height="32">
+        <strong>РУСт 0.2 «Байкал»</strong>
+      </a>
+      <nav class="main-nav" aria-label="Листы свода">
+        <a href="index.html#pech">Кузня</a>
+        <a href="index.html#rod">Род</a>
+        <a href="index.html#schet">Палата</a>
+        <a href="index.html#bestiary">Бестиарий</a>
+        <a href="index.html#letopis">Летопись</a>
+        <a href="bagirov.html">Багиров</a>
+        <a href="igra.html" aria-current="page">Ящеры</a>
+      </nav>
+      <div class="head-counters" aria-hidden="true">В поле: <span>5</span><span class="head-counters__dot"> · </span>Время: <span>45 с</span></div>
+      <div class="head-actions">
+        <button id="themeToggle" class="btn btn--small" type="button" aria-pressed="false" aria-label="Переключить тему: Береста или Ночь">Береста</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть оглавление">&#9776;</button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" hidden aria-label="Оглавление свода">
+      <a href="index.html#pech">Кузня</a>
+      <a href="index.html#rod">Род</a>
+      <a href="index.html#schet">Палата</a>
+      <a href="index.html#bestiary">Бестиарий</a>
+      <a href="index.html#letopis">Летопись</a>
+      <a href="bagirov.html">Багиров</a>
+      <a href="igra.html">Ящеры</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sheet sheet-hero" aria-labelledby="gameTitle">
+      <div class="bag-hero-grid">
+        <div>
+          <h1 class="page-title" id="gameTitle"><span class="bukvitsa"><span class="bukvitsa__glyph">Г</span><svg class="bukvitsa__frame" viewBox="0 0 96 96" aria-hidden="true"><rect class="bukvitsa-stroke" x="4" y="4" width="88" height="88" rx="4" style="fill:var(--bg-card);stroke:var(--cinnabar)" stroke-width="3.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/><rect x="10" y="10" width="76" height="76" rx="2" style="fill:none;stroke:var(--ink-primary)" stroke-width="1.5" stroke-dasharray="4 2"/><path d="M 10 24 Q 18 18 24 10 M 72 10 Q 78 18 86 24 M 86 72 Q 78 78 72 86 M 24 86 Q 18 78 10 72" style="fill:none;stroke:var(--gold)" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" style="fill:var(--cinnabar)"/><circle cx="81" cy="15" r="2.5" style="fill:var(--cinnabar)"/><circle cx="81" cy="81" r="2.5" style="fill:var(--cinnabar)"/><circle cx="15" cy="81" r="2.5" style="fill:var(--cinnabar)"/></svg></span><span>ОНЯТЬ ЯЩЕРОВ</span></h1>
+          <p class="page-sub">Полевая забава свода «Байкал»: богатырь гоняет ящеров по берегу Байкала</p>
+          <p class="page-lead">Сорок пять секунд, пятеро ящеров и один богатырь. Догоняй, лови, не давай уйти. Золотой ящер — втрое дороже. Серия быстрых поимок — ещё дороже. Рекорд останется в браузере, а пойманные ящеры уйдут в общий счёт свода.</p>
+          <div class="bag-actions">
+            <a class="btn btn--primary" href="#game">Играть</a>
+            <a class="btn" href="bagirov.html">Лекции Багирова</a>
+            <a class="btn" href="index.html">Главный свод</a>
+          </div>
+          <p class="page-note">Переключение раскладки придумали ящеры. Погоню — тоже они, но мы её у них отобрали.</p>
+        </div>
+        <aside class="bag-art" aria-label="Ящер-писец и печать">
+          <img class="bag-art__lizard" src="assets/img/lizard-pythonist.png" alt="Ящер-писец в вышитой рубахе" width="264" height="244">
+          <img class="bag-art__seal" src="assets/img/seal-goyda.png" alt="Сургучная печать с коловратом" width="360" height="360">
+          <img class="bag-art__stamp" src="assets/img/stamp-yashcher.svg" alt="Печать: ящерская повадка" width="320" height="96">
+        </aside>
+      </div>
+    </section>
+
+    <div class="rushnyk-divider" aria-hidden="true"></div>
+
+    <section class="sheet" id="game" aria-label="Игра «Гонять ящеров»">
+      <h2 class="sheet-title"><span class="bukvitsa"><span class="bukvitsa__glyph">П</span><svg class="bukvitsa__frame" viewBox="0 0 96 96" aria-hidden="true"><rect class="bukvitsa-stroke" x="4" y="4" width="88" height="88" rx="4" style="fill:var(--bg-card);stroke:var(--cinnabar)" stroke-width="3.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/><rect x="10" y="10" width="76" height="76" rx="2" style="fill:none;stroke:var(--ink-primary)" stroke-width="1.5" stroke-dasharray="4 2"/><path d="M 10 24 Q 18 18 24 10 M 72 10 Q 78 18 86 24 M 86 72 Q 78 78 72 86 M 24 86 Q 18 78 10 72" style="fill:none;stroke:var(--gold)" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" style="fill:var(--cinnabar)"/><circle cx="81" cy="15" r="2.5" style="fill:var(--cinnabar)"/><circle cx="81" cy="81" r="2.5" style="fill:var(--cinnabar)"/><circle cx="15" cy="81" r="2.5" style="fill:var(--cinnabar)"/></svg></span><span>Поле · берег Байкала</span></h2>
+      <div class="game-shell">
+        <div class="game-frame">
+          <div class="game-top">
+            <span class="game-top__title">СВОД · ГОНЯТЬ ЯЩЕРОВ</span>
+            <div class="game-hud" aria-live="polite">
+              Ящеров: <b id="gameScore">0</b> · Серия: <b id="gameStreak">0</b> · Время: <b id="gameTime">45 с</b> · Рекорд: <b id="gameBest">0</b>
+            </div>
+          </div>
+          <div class="game-stage">
+            <canvas id="lizardGame" width="960" height="540" aria-label="Игровое поле: богатырь гоняет ящеров по берегу Байкала"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <h3 id="gameOverlayTitle">Гонять ящеров</h3>
+              <p id="gameOverlayText"></p>
+              <p class="game-overlay__score" id="gameOverlayScore"></p>
+              <button id="gamePlayBtn" class="btn btn--primary" type="button">Начать погоню</button>
+              <button id="gameAgainBtn" class="btn btn--primary" type="button" hidden>Ещё раз</button>
+            </div>
+          </div>
+          <div class="game-bottom">
+            <button id="dashBtn" class="btn btn--small btn--toxic" type="button">Ухват (пробел)</button>
+            <button id="soundToggle" class="btn btn--small" type="button" aria-pressed="false">Звук: Выкл</button>
+            <span id="gameStatus" class="game-status">Поле ждёт.</span>
+          </div>
+        </div>
+        <aside class="game-help">
+          <div class="help-card"><h3>Бег</h3><p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> или <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd>; на телефоне — палец по полю. Богатырь бежит туда, куда ведёшь.</p></div>
+          <div class="help-card"><h3>Ухват</h3><p><kbd>Пробел</kbd> или кнопка «Ухват» — рывок. Годится, когда ящер почти убежал.</p></div>
+          <div class="help-card"><h3>Счёт</h3><p>Ящер — 1 очко, золотой — 3. Поймал двух подряд быстрее чем за 1,7 с — серия, ещё по очку сверху.</p></div>
+          <div class="help-card"><h3>Рекорд</h3><p>Лучший счёт хранится в браузере. Пойманные ящеры уходят в общий счётчик свода — на главной «Ящеров» станет больше.</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="site-footer__title">РУСт — Первый словянский язык написания ведических программ · 0.2 «Байкал» · Лето 7535 (2026)</p>
+    <p class="site-footer__links"><a href="index.html">Главный свод</a> · <a href="bagirov.html">Лекции Багирова</a> · <a href="https://github.com/kukhtik/baikal">github.com/kukhtik/baikal</a> · <a href="mailto:maxkukhto@gmail.com">maxkukhto@gmail.com</a></p>
+    <p class="page-note">Сатирическая забава в стиле свода «Байкал». Ящеры вымышлены, репка — настоящая.</p>
+  </footer>
+</div>
+<script src="assets/js/pages.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+/* РУСт 0.2 «Байкал» — подстраницы: Лекции профессора Багирова и «Гонять ящеров».
+   Токены и базовые компоненты — из style.css; здесь только страничные блоки. */
+
+
+.main-nav a[aria-current="page"] { color: var(--accent-strong); border-bottom-color: var(--cinnabar); }
+
+/* ---------- Заголовок листа ---------- */
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--font-vyaz);
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.05;
+  letter-spacing: .01em;
+}
+.page-title .bukvitsa { width: 68px; height: 68px; }
+.page-title .bukvitsa__glyph { font-size: 42px; }
+.page-sub {
+  margin: 0 0 8px;
+  font-family: "Russo One", var(--font-vyaz);
+  font-size: clamp(15px, 1.7vw, 19px);
+  line-height: 1.25;
+  color: var(--accent-strong);
+}
+.page-lead { margin: 0 0 12px; font-size: 16px; line-height: 1.45; max-width: 70ch; }
+.page-note { margin: 0; font-size: 12.5px; color: var(--ink-muted); font-style: italic; }
+
+/* ---------- Герой «Багирова» ---------- */
+.bag-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: 26px;
+  align-items: start;
+}
+.bag-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bag-art__stamp {
+  width: min(260px, 70%);
+  height: auto;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 5px 0 rgba(30, 23, 18, .18));
+}
+.bag-art__seal { width: min(150px, 45%); height: auto; transform: rotate(6deg); }
+.bag-art__lizard {
+  width: min(220px, 75%);
+  height: auto;
+  filter: drop-shadow(0 5px 0 rgba(30, 23, 18, .16));
+}
+[data-theme="night"] .bag-art__seal,
+[data-theme="night"] .bag-art__lizard { filter: drop-shadow(0 5px 0 #030A0E) brightness(.94); }
+
+.bag-warn {
+  margin: 12px 0 14px;
+  padding: 10px 14px;
+  border: 2px solid var(--cinnabar);
+  border-left-width: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 2px 2px 0 rgba(30, 23, 18, .2);
+}
+.bag-warn b { color: var(--accent-strong); }
+
+.bag-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 6px; }
+
+/* ---------- Вкладки лекций ---------- */
+.bag-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.bag-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 11px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+  cursor: url('../img/cursor-kolovrat-pointer.svg') 16 16, pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease;
+}
+.bag-tab:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink-primary); }
+.bag-tab:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink-primary); }
+.bag-tab[aria-selected="true"] {
+  background: var(--cinnabar);
+  color: #FFF7EA;
+  border-color: var(--cinnabar-dark);
+  box-shadow: 2px 2px 0 var(--cinnabar-dark);
+}
+[data-theme="night"] .bag-tab[aria-selected="true"] { background: #B3362C; }
+.bag-tab__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  font-family: var(--font-vyaz);
+  font-size: 16px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.bag-panel {
+  background: var(--bg-card);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hard);
+  padding: clamp(14px, 2.4vw, 26px);
+}
+.bag-panel[hidden] { display: none !important; }
+.bag-panel h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-vyaz);
+  font-weight: 400;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.12;
+}
+.bag-panel h3 {
+  margin: 20px 0 6px;
+  font-family: var(--font-vyaz);
+  font-weight: 400;
+  font-size: clamp(18px, 1.8vw, 22px);
+  color: var(--accent-strong);
+}
+.bag-panel p { margin: 8px 0; font-size: 16px; line-height: 1.55; }
+.bag-panel ul { margin: 8px 0 10px; padding-left: 22px; }
+.bag-panel li { margin: 4px 0; }
+.bag-panel strong { font-weight: 700; }
+.bag-panel code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  padding: 1px 4px;
+  background: var(--bg-parchment-2);
+  border-radius: 3px;
+}
+
+.bag-quote {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-left: 6px solid var(--cinnabar);
+  background: rgba(197, 139, 43, .12);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 15px;
+}
+[data-theme="night"] .bag-quote { background: rgba(228, 174, 82, .08); }
+
+.bag-tablewrap { overflow-x: auto; margin: 12px 0 16px; }
+.bag-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  background: var(--bg-card);
+}
+.bag-panel th, .bag-panel td {
+  border: 1.5px solid var(--ink-primary);
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.bag-panel th { background: var(--bg-parchment-2); font-weight: 700; }
+.bag-panel tbody tr:nth-child(even) td { background: rgba(197, 139, 43, .07); }
+[data-theme="night"] .bag-panel tbody tr:nth-child(even) td { background: rgba(228, 174, 82, .05); }
+
+/* ---------- Словарик ---------- */
+.gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.gloss-card {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+}
+.gloss-card dt {
+  font-family: var(--font-vyaz);
+  font-size: 18px;
+  line-height: 1.15;
+  color: var(--accent-strong);
+}
+.gloss-card dd { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+
+/* ---------- Экзамен ---------- */
+.quiz-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.quiz-q {
+  padding: 12px 14px;
+  background: var(--bg-parchment);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+}
+[data-theme="night"] .quiz-q { background: var(--bg-parchment-2); }
+.quiz-q__text { margin: 0 0 8px; font-weight: 700; font-size: 15.5px; }
+.quiz-q__num { color: var(--accent-strong); font-family: var(--font-mono); margin-right: 6px; }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+.quiz-opt {
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  background: var(--bg-card);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+  cursor: url('../img/cursor-kolovrat-pointer.svg') 16 16, pointer;
+}
+.quiz-opt:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink-primary); }
+.quiz-opt:disabled { cursor: default; opacity: .92; }
+.quiz-opt.is-right { background: #2D7A46; color: #F4FFF3; border-color: #1C4D2C; }
+.quiz-opt.is-wrong { background: var(--cinnabar); color: #FFF7EA; border-color: var(--cinnabar-dark); }
+.quiz-result {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  font-size: 16px;
+  box-shadow: 3px 3px 0 var(--ink-primary);
+}
+.quiz-result b { color: var(--accent-strong); }
+.quiz-progress { margin: 8px 0 0; font-size: 13px; color: var(--ink-muted); }
+
+/* ---------- Игра «Гонять ящеров» ---------- */
+.game-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  gap: 16px;
+  align-items: start;
+}
+.game-frame {
+  position: relative;
+  padding: 12px;
+  color: var(--forge-text);
+  background: var(--forge-bg);
+  border: 3px solid var(--forge-border);
+  border-radius: var(--radius-md);
+  box-shadow: 6px 6px 0 rgba(30, 23, 18, .45), inset 0 0 0 2px #0E0B09;
+}
+[data-theme="night"] .game-frame { box-shadow: 6px 6px 0 #030A0E, inset 0 0 0 2px #0E0B09; }
+.game-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.game-top__title {
+  font-family: var(--font-vyaz);
+  font-size: 18px;
+  color: var(--gold-bright);
+  letter-spacing: .03em;
+}
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: #E9DCC3;
+  white-space: nowrap;
+}
+.game-hud b { color: var(--gold-bright); font-size: 15px; }
+.game-stage {
+  position: relative;
+  background: #EAD9B8;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  overflow: hidden;
+}
+[data-theme="night"] .game-stage { border-color: var(--gold); }
+#lizardGame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  touch-action: none;
+  cursor: crosshair;
+}
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  text-align: center;
+  color: #F2E8D5;
+  background: rgba(25, 20, 17, .87);
+}
+.game-overlay[hidden] { display: none !important; }
+.game-overlay h3 {
+  margin: 0;
+  font-family: var(--font-vyaz);
+  font-weight: 400;
+  font-size: clamp(22px, 3.4vw, 34px);
+  color: #F6DFAE;
+}
+.game-overlay p { margin: 0; max-width: 560px; font-size: 14.5px; line-height: 1.4; color: #E9DCC3; }
+.game-overlay .btn { color: #1E1712; }
+.game-overlay__score { font-family: var(--font-mono); font-size: 15px; color: var(--gold-bright); }
+.game-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.game-status { margin-left: auto; font-size: 12.5px; color: #B7A98F; }
+.game-help { display: grid; gap: 10px; }
+.help-card {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 2px solid var(--ink-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink-primary);
+}
+.help-card h3 { margin: 0 0 4px; font-family: var(--font-vyaz); font-weight: 400; font-size: 19px; color: var(--accent-strong); }
+.help-card p { margin: 0; font-size: 14px; line-height: 1.4; }
+.help-card kbd {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.game-scores { margin: 4px 0 0; padding-left: 20px; font-size: 14px; }
+.game-scores li { margin: 2px 0; }
+.game-scores b { font-family: var(--font-mono); }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1000px) {
+  .bag-hero-grid, .game-shell { grid-template-columns: minmax(0, 1fr); }
+  .bag-art { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .bag-art__stamp { width: min(200px, 42%); }
+  .bag-art__lizard { width: min(160px, 34%); }
+  .bag-art__seal { width: min(110px, 24%); }
+}
+@media (max-width: 640px) {
+  .page-title { font-size: 38px; }
+  .page-title .bukvitsa { width: 52px; height: 52px; }
+  .page-title .bukvitsa__glyph { font-size: 32px; }
+  .bag-tab { flex: 1 1 100%; }
+  .bag-panel { padding: 12px 12px; }
+  .bag-panel table { font-size: 13px; }
+  .bag-panel th, .bag-panel td { padding: 5px 6px; }
+  .game-frame { padding: 8px; }
+  .game-hud { margin-left: 0; width: 100%; }
+  .game-overlay { padding: 12px; }
+}
