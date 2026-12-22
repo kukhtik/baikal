@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 144" width="120" height="144" role="img" aria-label="Щит богатыря">
+  <path d="M 60 6 C 92 6 112 22 112 46 C 112 92 86 122 60 138 C 34 122 8 92 8 46 C 8 22 28 6 60 6 Z"
+        fill="#B8211A" stroke="#1E1712" stroke-width="4.5"/>
+  <path d="M 60 14 C 86 14 104 28 104 47 C 104 86 82 114 60 128 C 38 114 16 86 16 47 C 16 28 34 14 60 14 Z"
+        fill="none" stroke="#C58B2B" stroke-width="3"/>
+  <line x1="60" y1="14" x2="60" y2="128" stroke="#C58B2B" stroke-width="3.5"/>
+  <line x1="16" y1="54" x2="104" y2="54" stroke="#C58B2B" stroke-width="3.5"/>
+  <circle cx="60" cy="54" r="16" fill="#C58B2B" stroke="#1E1712" stroke-width="3"/>
+  <circle cx="60" cy="54" r="6" fill="#F4E9D2"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Солярный знак Печи">
+  <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="5"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#C58B2B" stroke-width="2" stroke-dasharray="5 5"/>
+  <g><polygon points="100,20 107,32 100,44 93,32" fill="#C58B2B" stroke="#1E1712" stroke-width="1.5" transform="rotate(45 100 100)"/><polygon points="100,20 107,32 100,44 93,32" fill="#C58B2B" stroke="#1E1712" stroke-width="1.5" transform="rotate(135 100 100)"/><polygon points="100,20 107,32 100,44 93,32" fill="#C58B2B" stroke="#1E1712" stroke-width="1.5" transform="rotate(225 100 100)"/><polygon points="100,20 107,32 100,44 93,32" fill="#C58B2B" stroke="#1E1712" stroke-width="1.5" transform="rotate(315 100 100)"/></g>
+  <g>
+    <g transform="rotate(0 100 100)">
+      <path d="M 92 78 L 92 24 L 146 24 L 146 40 L 108 40 L 108 78 Z"
+            fill="currentColor" stroke="#1E1712" stroke-width="2.5" stroke-linejoin="miter"/>
+      <circle cx="100" cy="32" r="3" fill="#F4E9D2"/>
+    </g>
+    <g transform="rotate(90 100 100)">
+      <path d="M 92 78 L 92 24 L 146 24 L 146 40 L 108 40 L 108 78 Z"
+            fill="currentColor" stroke="#1E1712" stroke-width="2.5" stroke-linejoin="miter"/>
+      <circle cx="100" cy="32" r="3" fill="#F4E9D2"/>
+    </g>
+    <g transform="rotate(180 100 100)">
+      <path d="M 92 78 L 92 24 L 146 24 L 146 40 L 108 40 L 108 78 Z"
+            fill="currentColor" stroke="#1E1712" stroke-width="2.5" stroke-linejoin="miter"/>
+      <circle cx="100" cy="32" r="3" fill="#F4E9D2"/>
+    </g>
+    <g transform="rotate(270 100 100)">
+      <path d="M 92 78 L 92 24 L 146 24 L 146 40 L 108 40 L 108 78 Z"
+            fill="currentColor" stroke="#1E1712" stroke-width="2.5" stroke-linejoin="miter"/>
+      <circle cx="100" cy="32" r="3" fill="#F4E9D2"/>
+    </g></g>
+  <circle cx="100" cy="100" r="22" fill="#191411" stroke="#C58B2B" stroke-width="3.5"/>
+  <circle cx="100" cy="100" r="9" fill="currentColor"/>
+</svg>
