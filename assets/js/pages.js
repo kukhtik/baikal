@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  root.classList.add('js');
   function $(sel, r) { return (r || document).querySelector(sel); }
   function $$(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
 
@@ -147,4 +148,211 @@
   /* ---------- Год в подвале ---------- */
   var yearEl = $('#pageYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ============================================================
+     ЖИВОСТЬ: появление блоков, курсор-коловрат, фоновые коловраты
+     ============================================================ */
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Появление блоков на листе */
+  (function () {
+    var sels = '.sheet-title, .page-sub, .page-lead, .bag-warn, .bag-actions, .bag-tabs, .bag-art, .gloss-card, .help-card, .game-frame, .game-help, .quiz-q, .bag-quote';
+    var items = $$(sels);
+    if (!items.length) return;
+    var seen = new WeakMap();
+    items.forEach(function (el) {
+      el.classList.add('rv');
+      var parent = el.parentNode, n = seen.get(parent) || 0;
+      seen.set(parent, n + 1);
+      if (n) el.style.setProperty('--rv-delay', Math.min(n * 45, 260) + 'ms');
+    });
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Буквица: заливка каймы по появлению */
+  (function () {
+    var buks = $$('.bukvitsa');
+    if (!buks.length) return;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      buks.forEach(function (b) { b.classList.add('is-lit'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-lit'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    buks.forEach(function (b) { io.observe(b); });
+  })();
+
+  /* Живой курсор-коловрат (как на главной) */
+  var Cursor = (function () {
+    var noop = { tick: function () {}, burst: function () {} };
+    var fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    var el = $('#solarCursor');
+    if (!fine || !el || reducedMotion) { root.dataset.customCursor = 'off'; return noop; }
+    root.dataset.customCursor = 'on';
+    var x = window.innerWidth / 2, y = window.innerHeight / 2;
+    var cx = x, cy = y, angle = 0, scale = 1, targetScale = 1;
+    var lastX = x, lastY = y, lastT = performance.now(), seen = false, overText = false;
+    var CLICKABLE = 'a, button, [role="tab"], [role="button"], input[type="range"], .gloss-card, .bag-tab, .quiz-opt';
+
+    function burst(px, py) {
+      if (reducedMotion) return;
+      for (var i = 0; i < 4; i++) {
+        var s = document.createElement('span');
+        s.className = 'cursor-spark';
+        var a = (Math.PI * 2 * i) / 4 + Math.random() * 0.6;
+        var dist = 18 + Math.random() * 16;
+        s.style.left = (px - 3) + 'px';
+        s.style.top = (py - 3) + 'px';
+        s.style.setProperty('--dx', (Math.cos(a) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * dist).toFixed(1) + 'px');
+        document.body.appendChild(s);
+        (function (node) { window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 560); })(s);
+      }
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      var now = performance.now();
+      var dt = Math.max(8, now - lastT);
+      lastT = now;
+      var dx = x - lastX, dy = y - lastY;
+      lastX = x; lastY = y;
+      var speed = Math.sqrt(dx * dx + dy * dy) / dt * 16;
+      angle += Math.min(42, speed * 2.2);
+      var t = e.target;
+      var inField = !!(t && t.closest && t.closest('textarea, input[type="text"], input[type="number"]'));
+      if (inField !== overText) { overText = inField; el.classList.toggle('is-over-text', overText); }
+      var golden = !!(t && t.closest && t.closest(CLICKABLE));
+      el.classList.toggle('is-golden', golden);
+      targetScale = golden ? 1.25 : 1;
+      if (!seen) { seen = true; cx = x; cy = y; el.classList.add('is-on'); }
+    }, { passive: true });
+
+    window.addEventListener('mousedown', function (e) {
+      angle += 120;
+      burst(e.clientX, e.clientY);
+      el.classList.add('is-pressed');
+      window.setTimeout(function () { el.classList.remove('is-pressed'); }, 90);
+    }, { passive: true });
+
+    return {
+      tick: function () {
+        cx += (x - cx) * 0.35;
+        cy += (y - cy) * 0.35;
+        scale += (targetScale - scale) * 0.25;
+        el.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) rotate(' + angle.toFixed(1) + 'deg) scale(' + scale.toFixed(2) + ')';
+      },
+      burst: burst
+    };
+  })();
+
+  /* Фоновые коловраты крутятся от прокрутки (инерция как на главной) */
+  var Sol = (function () {
+    var left = $('.bg-kolovrat--left'), right = $('.bg-kolovrat--right');
+    var noop = { tick: function () {} };
+    if (!left && !right) return noop;
+    var inertia = 0, lastY = window.pageYOffset || 0, op = 0.14;
+    return {
+      tick: function () {
+        if (reducedMotion) return;
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var dy = y - lastY;
+        lastY = y;
+        inertia = inertia * 0.92 + dy * 1.1;
+        var angle = y * 0.18 + inertia;
+        if (left) left.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
+        if (right) right.style.transform = 'rotate(' + (-angle).toFixed(2) + 'deg)';
+        var target = Math.min(0.26, 0.14 + Math.abs(inertia) * 0.0016);
+        op += (target - op) * 0.12;
+        if (left) left.style.opacity = op.toFixed(3);
+        if (right) right.style.opacity = op.toFixed(3);
+      }
+    };
+  })();
+
+  (function frame() {
+    Cursor.tick();
+    Sol.tick();
+    window.requestAnimationFrame(frame);
+  })();
+
+  /* ============================================================
+     «ГОЙДА!» на листе Багирова: печать, счётчик, звук
+     ============================================================ */
+  var bagGoyda = $('#bagGoyda'), bagPunch = $('#bagPunch'), bagPunchText = $('#bagPunchText'), bagGoydaNum = $('#bagGoydaNum');
+  var KEY_GOYDA = 'rust-rus:goyda:v1';
+  var goydaCount = Number(store.get(KEY_GOYDA, 0)) || 0;
+  if (bagGoydaNum) bagGoydaNum.textContent = String(goydaCount);
+  var bagSoundOn = false, bagAC = null;
+  var bagSoundBtn = $('#bagSoundToggle');
+  function bagBell() {
+    if (!bagSoundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!bagAC) bagAC = new AC();
+      if (bagAC.state === 'suspended' && bagAC.resume) bagAC.resume();
+      var t = bagAC.currentTime;
+      [196, 392, 588, 784].forEach(function (f, i) {
+        var o = bagAC.createOscillator(), g = bagAC.createGain();
+        o.type = i % 2 ? 'triangle' : 'sine';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.16 / (i + 1), t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+        o.connect(g); g.connect(bagAC.destination);
+        o.start(t); o.stop(t + 1.2);
+      });
+    } catch (e) {}
+  }
+  function bagGoydaSound() {
+    if (!bagSoundOn) return;
+    try {
+      var a = new Audio('assets/audio/goyda.mp3');
+      a.volume = 0.6;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+  if (bagSoundBtn) {
+    bagSoundBtn.addEventListener('click', function () {
+      bagSoundOn = !bagSoundOn;
+      bagSoundBtn.textContent = bagSoundOn ? 'Звук: Вкл' : 'Звук: Выкл';
+      bagSoundBtn.setAttribute('aria-pressed', bagSoundOn ? 'true' : 'false');
+      if (bagSoundOn) bagBell();
+    });
+  }
+  if (bagGoyda) {
+    var PUNCHES = ['ГОЙДА!', 'СЛАВА РОДУ!', 'ЯЩЕР ПОСРАМЛЁН!', 'ТАК БЫТЬ!', 'ВЕЛЕСОВА КНИГА — ЖИВА!', 'БЕЙ ЯЩЕРА!'];
+    var lastPunch = -1;
+    bagGoyda.addEventListener('click', function (e) {
+      goydaCount += 1;
+      store.set(KEY_GOYDA, goydaCount);
+      if (bagGoydaNum) bagGoydaNum.textContent = String(goydaCount);
+      var i;
+      do { i = Math.floor(Math.random() * PUNCHES.length); } while (i === lastPunch && PUNCHES.length > 1);
+      lastPunch = i;
+      if (bagPunch && bagPunchText) {
+        bagPunchText.textContent = PUNCHES[i];
+        bagPunch.classList.remove('is-on');
+        void bagPunch.offsetWidth;
+        bagPunch.classList.add('is-on');
+      }
+      Cursor.burst(e.clientX, e.clientY);
+      bagBell();
+      bagGoydaSound();
+    });
+  }
 })();

@@ -379,3 +379,117 @@
   .game-hud { margin-left: 0; width: 100%; }
   .game-overlay { padding: 12px; }
 }
+
+/* ============================================================
+   ЖИВОСТЬ: появление блоков, печати, курсор, печать «ГОЙДА»
+   ============================================================ */
+html.js .rv { opacity: 0; transform: translateY(16px); }
+html.js .rv.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .55s ease var(--rv-delay, 0ms), transform .6s cubic-bezier(.2, .8, .25, 1) var(--rv-delay, 0ms);
+}
+html:not(.js) .bukvitsa-stroke { stroke-dashoffset: 0 !important; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0) rotate(-1.4deg); }
+  50% { transform: translateY(-10px) rotate(1.4deg); }
+}
+@keyframes sealTurn {
+  0%, 100% { transform: rotate(4deg) scale(1); }
+  50% { transform: rotate(11deg) scale(1.045); }
+}
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+  55% { opacity: 1; }
+  72% { transform: scale(.93) rotate(-5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+}
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rightPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes punchPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(2.2) rotate(-15deg); }
+  28% { opacity: 1; transform: translate(-50%, -50%) scale(.94) rotate(-6deg); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.06) rotate(-3deg); }
+}
+@keyframes lowPulse { 50% { opacity: .55; } }
+@keyframes tabDot { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+.bag-art__lizard { animation: floatY 5.5s ease-in-out infinite; }
+.bag-art__seal { transform-origin: 50% 50%; animation: sealTurn 7s ease-in-out infinite; }
+html.js .bag-art.is-in .bag-art__stamp {
+  animation: stampSlam .8s cubic-bezier(.2, 1.4, .35, 1) .1s both;
+}
+.bag-panel { animation: panelIn .34s ease both; }
+.bag-tab[aria-selected="true"] .bag-tab__num { animation: tabDot .5s ease; }
+
+.gloss-card { transition: transform .15s ease, box-shadow .15s ease; }
+.gloss-card:hover { transform: translate(-2px, -2px) rotate(-.5deg); box-shadow: 4px 4px 0 var(--ink-primary); }
+.help-card { transition: transform .15s ease, box-shadow .15s ease; }
+.help-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink-primary); }
+.bag-panel tbody tr { transition: background-color .15s ease; }
+.bag-panel tbody tr:hover td { background-color: rgba(197, 139, 43, .2); }
+[data-theme="night"] .bag-panel tbody tr:hover td { background-color: rgba(228, 174, 82, .13); }
+.bag-quote { transition: transform .18s ease; }
+.bag-quote:hover { transform: translateX(3px); }
+
+.quiz-opt.is-right { animation: rightPop .36s cubic-bezier(.2, 1.6, .4, 1); }
+.quiz-opt.is-wrong { animation: wrongShake .32s ease; }
+
+/* Печать «ГОЙДА!» поверх листа */
+.sheet-hero { position: relative; }
+.bag-punch {
+  position: absolute; left: 50%; top: 42%; z-index: 6;
+  margin: 0; padding: 4px 20px 8px;
+  font-family: var(--font-vyaz); font-size: clamp(40px, 7.5vw, 96px); line-height: 1;
+  color: var(--cinnabar); white-space: nowrap;
+  border: 6px solid var(--cinnabar); border-radius: 12px;
+  background: rgba(244, 233, 210, .88);
+  text-shadow: 3px 3px 0 var(--gold);
+  transform: translate(-50%, -50%) rotate(-6deg);
+  pointer-events: none; opacity: 0;
+}
+[data-theme="night"] .bag-punch { background: rgba(8, 23, 31, .86); color: #E4572E; }
+.bag-punch.is-on { animation: punchPop .95s cubic-bezier(.2, 1.5, .3, 1) both; }
+.bag-goyda-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 26px; height: 24px; margin-left: 4px; padding: 0 5px;
+  font-family: var(--font-mono); font-size: 12px;
+  border: 2px solid currentColor; border-radius: 4px; vertical-align: middle;
+}
+
+/* Полоса времени в игре */
+.game-timebar {
+  flex-basis: 100%; height: 9px; margin-top: 2px;
+  border: 2px solid #0E0B09; border-radius: 5px; background: #2A211B; overflow: hidden;
+}
+.game-timebar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--gold-bright), var(--gold)); transition: width .15s linear; }
+.game-timebar.is-low i { background: linear-gradient(90deg, #E4572E, #B8211A); animation: lowPulse .55s ease-in-out infinite; }
+.game-hud b.is-hot { color: #FF9A7A; }
+
+/* Витрина игры: лёгкое покачивание печатей */
+.game-frame { transition: box-shadow .2s ease; }
+
+/* ---------- Уважение к reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .bag-art__lizard, .bag-art__seal, .bag-art__stamp, .bag-panel, .bag-tab__num,
+  .quiz-opt.is-right, .quiz-opt.is-wrong, .bag-punch.is-on, .game-timebar.is-low i {
+    animation: none !important;
+  }
+  .gloss-card, .help-card, .bag-quote, .bag-panel tbody tr { transition: none !important; }
+  .bukvitsa-stroke { stroke-dashoffset: 0 !important; transition: none !important; }
+  .solar-cursor { display: none !important; }
+}
